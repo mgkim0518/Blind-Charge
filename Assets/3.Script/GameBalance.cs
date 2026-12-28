@@ -7,10 +7,14 @@ public class GameBalance : ScriptableObject
     public static GameBalance Instance =>
         instance ? instance : instance = Resources.Load<GameBalance>("GameBalance");
 
-    [Header("ÀÌµ¿")]
+    [Header("ì´ë™")]
     public float walkSpeed = 5f;
 
-    [Header("µ¹°İ")]
+    [Header("ì‹œì•¼")]
+    public float mouseSensitivity = 0.1f;
+
+    [Header("ëŒê²©")]
     public float chargeSpeed = 12f;
     public float chargeWindup = 0.5f;
+
 }

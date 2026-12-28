@@ -1,0 +1,4 @@
+root = true
+
+[*.{cs,json,md,txt,shader,asmdef}]
+charset = utf-8

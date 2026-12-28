@@ -22,10 +22,10 @@ public class ServerAddressLoader : MonoBehaviour
         }
         catch (Exception e)
         {
-            Debug.LogWarning($"server.jsonÀ» ÀĞÁö ¸øÇØ localhost¸¦ ¾¹´Ï´Ù: {e.Message}");
+            Debug.LogWarning($"server.jsonì„ ì½ì§€ ëª»í•´ localhostë¥¼ ì”ë‹ˆë‹¤: {e.Message}");
         }
 
         GetComponent<NetworkManager>().networkAddress = config.address.Trim();
-        Debug.Log($"Á¢¼Ó ÁÖ¼Ò: {config.address}");
+        Debug.Log($"ì ‘ì† ì£¼ì†Œ: {config.address}");
     }
 }
