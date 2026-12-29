@@ -9,6 +9,7 @@ public class GameBalance : ScriptableObject
 
     [Header("이동")]
     public float walkSpeed = 5f;
+    public float allowedPosDiff = 0.02f; 
 
     [Header("시야")]
     public float mouseSensitivity = 0.1f;

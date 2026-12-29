@@ -41,6 +41,11 @@ public class CharController : NetworkBehaviour
             msgNum++;
             MoveMsg message = new MoveMsg(msgNum, reader.Move, yaw);
             MoveCommand(message);
+            if (!isServer)
+            {
+                CalcMove(message);
+                records.Add(new MoveRecord(message, transform.position));
+            }
         }
 
         if (isServer)
@@ -56,12 +61,29 @@ public class CharController : NetworkBehaviour
     int msgNum;
     float yaw;
     float pitch;
+    List<MoveRecord> records = new List<MoveRecord>();
+
+    public class MoveRecord
+    {
+        public MoveMsg sent;
+        public Vector3 predictedPos;
+
+        public MoveRecord(MoveMsg message, Vector3 position)
+        {
+            sent = message;
+            predictedPos = position;
+        }
+    }
 
     public override void OnStartLocalPlayer()
     {
         cam = GetComponentInChildren<Camera>(true).transform;
         cam.gameObject.SetActive(true);
         yaw = transform.eulerAngles.y;
+        if (!isServer)
+        {
+            GetComponent<NetworkTransformUnreliable>().enabled = false;
+        }
     }
 
     void Update()
@@ -105,9 +127,11 @@ public class CharController : NetworkBehaviour
             MoveMsg msg = inputMessages.Dequeue();
             CalcMove(msg);
             lastComputed = msg.msgNum;
+            SetToServerPos(lastComputed, transform.position);
         }
     }
 
+    [Server]
     void ManageQueue()
     {
         while (inputMessages.Count >= 10)
@@ -115,5 +139,26 @@ public class CharController : NetworkBehaviour
             inputMessages.Dequeue();
         }
     }
+
+    [TargetRpc]
+    void SetToServerPos(int num, Vector3 pos)
+    {
+        if (isServer) return;
+        records.RemoveAll(r => r.sent.msgNum < num);
+        if (records.Count <= 0 || records[0].sent.msgNum != num) return;
+
+        float diff = Vector3.Distance(pos, records[0].predictedPos);
+        records.RemoveAt(0);
+        if (diff <= GameBalance.Instance.allowedPosDiff) return;
+
+        Debug.Log("서버와의 거리 차이: " + diff);
+        transform.position = pos;
+        Physics.SyncTransforms();
+        foreach (MoveRecord r in records)
+        {
+            CalcMove(r.sent);
+            r.predictedPos = transform.position;
+        }
+    }    
     #endregion
 }
