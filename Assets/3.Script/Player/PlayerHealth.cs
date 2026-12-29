@@ -41,24 +41,10 @@ public class PlayerHealth : NetworkBehaviour
         }
     }
 
-    private void OnGUI()
+    private void OnGUI() //UI 붙이기 전 임시 코드
     {
         if (!isLocalPlayer) return;
 
         GUI.Label(new Rect(20, Screen.height - 60, 300, 40), $"HP: {Health}");
-
-        // 시험용: 공격이 되면 지운다
-        if (GUI.Button(new Rect(20, Screen.height - 160, 150, 40), "피해 15"))
-            CmdTestDamage();
-
-        if (GUI.Button(new Rect(20, Screen.height - 110, 150, 40), "회복 시험"))
-            CmdTestHeal();
     }
-
-    // 시험용: 공격이 되면 지운다
-    [Command]
-    void CmdTestDamage() => TakeDamage(15);
-
-    [Command]
-    void CmdTestHeal() => Heal(MaxHealth / 2);
 }
