@@ -129,7 +129,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 129474, guid: 16a3f0e8c858b9743a7ca4cc4a70594b, type: 3}
       propertyPath: m_Name
-      value: StoneWall
+      value: SampleWall
       objectReference: {fileID: 0}
     - target: {fileID: 436518, guid: 16a3f0e8c858b9743a7ca4cc4a70594b, type: 3}
       propertyPath: m_LocalPosition.x

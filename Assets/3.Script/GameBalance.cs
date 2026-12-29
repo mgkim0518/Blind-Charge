@@ -8,14 +8,18 @@ public class GameBalance : ScriptableObject
         instance ? instance : instance = Resources.Load<GameBalance>("GameBalance");
 
     [Header("이동")]
-    public float walkSpeed = 5f;
-    public float allowedPosDiff = 0.02f; 
+    public float WalkSpeed = 5f;
+    public float AllowedPosDiff = 0.02f; 
 
     [Header("시야")]
-    public float mouseSensitivity = 0.1f;
+    public float MouseSensitivity = 0.1f;
 
-    [Header("돌격")]
-    public float chargeSpeed = 12f;
-    public float chargeWindup = 0.5f;
+    [Header("공격")]
+    public int BaseDamage = 15;
+    public float ChargeSpeed = 12f;
+    public float ChargeWindup = 0.5f;
+    public int ChargeBaseDamage = 20;
 
+    [Header("체력")]
+    public int MaxHealth = 100;
 }

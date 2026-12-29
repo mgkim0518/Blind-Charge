@@ -32,7 +32,7 @@ public class CharController : NetworkBehaviour
         transform.rotation = Quaternion.Euler(0f, message.lookDir, 0f);
         Vector2 value = Vector2.ClampMagnitude(message.moveInput, 1f);
         Vector3 dir = transform.right * value.x + transform.forward * value.y;
-        controller.Move(dir * GameBalance.Instance.walkSpeed * Time.fixedDeltaTime);
+        controller.Move(dir * GameBalance.Instance.WalkSpeed * Time.fixedDeltaTime);
     }
     private void FixedUpdate()
     {
@@ -94,7 +94,7 @@ public class CharController : NetworkBehaviour
 
     void Look()
     {
-        Vector2 delta = reader.Look * GameBalance.Instance.mouseSensitivity;
+        Vector2 delta = reader.Look * GameBalance.Instance.MouseSensitivity;
         yaw += delta.x;
         yaw = Mathf.Repeat(yaw, 360f);
         pitch = Mathf.Clamp(pitch - delta.y, -80f, 80f);
@@ -149,7 +149,7 @@ public class CharController : NetworkBehaviour
 
         float diff = Vector3.Distance(pos, records[0].predictedPos);
         records.RemoveAt(0);
-        if (diff <= GameBalance.Instance.allowedPosDiff) return;
+        if (diff <= GameBalance.Instance.AllowedPosDiff) return;
 
         Debug.Log("서버와의 거리 차이: " + diff);
         transform.position = pos;
