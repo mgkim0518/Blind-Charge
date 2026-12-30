@@ -12,6 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b7b1e88fe6080d4185539220edb7688, type: 3}
   m_Name: GameBalance
   m_EditorClassIdentifier: Assembly-CSharp::GameBalance
-  walkSpeed: 5
-  chargeSpeed: 12
-  chargeWindup: 0.5
+  WalkSpeed: 5
+  AllowedPosDiff: 0.02
+  MouseSensitivity: 0.1
+  BaseDamage: 15
+  atkRange: 2.5
+  atkAngle: 45
+  atkInterval: 0.8
+  hitTime: 0.3
+  ChargeSpeed: 12
+  ChargeWindup: 0.5
+  ChargeBaseDamage: 20
+  MaxHealth: 100

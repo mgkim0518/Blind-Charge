@@ -16,6 +16,11 @@ public class GameBalance : ScriptableObject
 
     [Header("공격")]
     public int BaseDamage = 15;
+    public float atkRange = 2.5f;
+    public float atkAngle = 45f;
+    public float atkInterval = 0.8f;
+    public float hitTime = 0.3f;
+
     public float ChargeSpeed = 12f;
     public float ChargeWindup = 0.5f;
     public int ChargeBaseDamage = 20;

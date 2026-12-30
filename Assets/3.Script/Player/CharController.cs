@@ -38,6 +38,7 @@ public class CharController : NetworkBehaviour
     {
         if (isLocalPlayer)
         {
+            prevPos = transform.position;
             msgNum++;
             MoveMsg message = new MoveMsg(msgNum, reader.Move, yaw);
             MoveCommand(message);
@@ -62,6 +63,7 @@ public class CharController : NetworkBehaviour
     float yaw;
     float pitch;
     List<MoveRecord> records = new List<MoveRecord>();
+    Vector3 prevPos, camOffset;
 
     public class MoveRecord
     {
@@ -77,7 +79,9 @@ public class CharController : NetworkBehaviour
 
     public override void OnStartLocalPlayer()
     {
+        prevPos = transform.position;
         cam = GetComponentInChildren<Camera>(true).transform;
+        camOffset = cam.localPosition;
         cam.gameObject.SetActive(true);
         yaw = transform.eulerAngles.y;
         if (!isServer)
@@ -101,10 +105,14 @@ public class CharController : NetworkBehaviour
     }
 
     private void LateUpdate()
-    {if (isLocalPlayer)
-        {
-            cam.rotation = Quaternion.Euler(pitch, yaw, 0f);
-        }
+    {
+        if (!isLocalPlayer) return;
+
+        float progress = (Time.time - Time.fixedTime) / Time.fixedDeltaTime;
+        Vector3 bodyPos = prevPos + (transform.position - prevPos) * progress;
+
+        cam.position = bodyPos + camOffset;
+        cam.rotation = Quaternion.Euler(pitch, yaw, 0f);
     }
 
     #endregion

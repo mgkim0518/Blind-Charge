@@ -7,6 +7,12 @@ public class PlayerVisual : NetworkBehaviour
     static readonly int MoveX = Animator.StringToHash("MoveX");
     static readonly int MoveY = Animator.StringToHash("MoveY");
 
+    static readonly int[] Attacks =
+{
+    Animator.StringToHash("Attack1"),
+    Animator.StringToHash("Attack2"),
+};
+
     Animator animator;
     Vector3 lastPosition;
 
@@ -31,5 +37,11 @@ public class PlayerVisual : NetworkBehaviour
         Vector3 local = transform.InverseTransformDirection(velocity);
         animator.SetFloat(MoveX, local.x, 0.1f, Time.deltaTime);
         animator.SetFloat(MoveY, local.z, 0.1f, Time.deltaTime);
+    }
+
+    public void PlayAttack(int index)
+    {
+        // 해시, 섞이는 시간, 레이어 번호(UpperBody), 시작 지점
+        animator.CrossFadeInFixedTime(Attacks[index], 0.1f, 1, 0f);
     }
 }
