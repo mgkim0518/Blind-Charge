@@ -58,12 +58,12 @@ public class CharController : NetworkBehaviour
 
     #region Client
 
-    Transform cam;
+    Transform cam, model;
     int msgNum;
     float yaw;
     float pitch;
     List<MoveRecord> records = new List<MoveRecord>();
-    Vector3 prevPos, camOffset;
+    Vector3 prevPos, camOffset, modelOffset;
 
     public class MoveRecord
     {
@@ -81,7 +81,10 @@ public class CharController : NetworkBehaviour
     {
         prevPos = transform.position;
         cam = GetComponentInChildren<Camera>(true).transform;
+        model = GetComponentInChildren<Animator>().transform;
+
         camOffset = cam.localPosition;
+        modelOffset = model.localPosition;
         cam.gameObject.SetActive(true);
         yaw = transform.eulerAngles.y;
         if (!isServer)
@@ -113,6 +116,9 @@ public class CharController : NetworkBehaviour
 
         cam.position = bodyPos + camOffset;
         cam.rotation = Quaternion.Euler(pitch, yaw, 0f);
+
+        model.position = bodyPos + modelOffset;
+        model.rotation = Quaternion.Euler(0f, yaw, 0f);
     }
 
     #endregion

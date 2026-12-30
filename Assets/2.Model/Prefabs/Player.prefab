@@ -371,7 +371,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   syncDirection: 0
-  syncMode: 0
+  syncMode: 1
   syncInterval: 0
   Health: 0
 --- !u!114 &-1183369271580569585
