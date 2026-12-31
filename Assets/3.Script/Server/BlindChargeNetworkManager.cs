@@ -20,6 +20,15 @@ public class BlindChargeNetworkManager : NetworkManager
 
     public override void OnServerDisconnect(NetworkConnectionToClient conn)
     {
+        if (conn.identity != null)
+        {
+            PlayerMatch player = conn.identity.GetComponent<PlayerMatch>();
+            if (match != null && player != null)
+            {
+                match.HandlePlayerLeave(player);
+            }
+        }
+
         base.OnServerDisconnect(conn);
     }
 }

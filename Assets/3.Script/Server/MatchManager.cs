@@ -27,6 +27,12 @@ public class MatchManager : NetworkBehaviour
     private bool isJudging;
     private MatchResult myResult = MatchResult.None;
 
+    public override void OnStartServer()
+    {
+        ResetMatch();
+    }
+
+
     [Server]
     public void JoinMatch(PlayerMatch player)
     {
@@ -117,6 +123,28 @@ public class MatchManager : NetworkBehaviour
         if (NetworkClient.localPlayer == null) return;
         PlayerInputReader reader = NetworkClient.localPlayer.GetComponent<PlayerInputReader>();
         reader.SetBlocked(newState != MatchState.Ongoing);
+    }
+
+    public void HandlePlayerLeave(PlayerMatch player)
+    {
+        if (!players.Remove(player)) return;
+        player.PlayerHealth.OnDeath -= HandlePlayerDeath;
+        if (players.Count > 0 && IsOngoing())
+        {
+            EndMatch(players[0]);
+        }
+
+        if (players.Count <= 0)
+        {
+            ResetMatch();
+        }
+    }
+
+    public void ResetMatch()
+    {
+        players.Clear();
+        isJudging = false;
+        matchState = MatchState.Waiting;
     }
 
     private void OnGUI() //UI 붙이기 전 임시 코드
