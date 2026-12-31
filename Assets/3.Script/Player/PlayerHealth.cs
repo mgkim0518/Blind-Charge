@@ -1,10 +1,12 @@
 using Mirror;
+using System;
 using UnityEngine;
 
 public class PlayerHealth : NetworkBehaviour
 {
     [SyncVar]
     public int Health;
+    public Action OnDeath;
 
     private int MaxHealth;
 
@@ -24,9 +26,10 @@ public class PlayerHealth : NetworkBehaviour
         if (Health <= 0) return;
 
         Health -= dmg;
-        if (Health < 0)
+        if (Health <= 0)
         {
             Health = 0;
+            OnDeath?.Invoke();
         }
     }
 
