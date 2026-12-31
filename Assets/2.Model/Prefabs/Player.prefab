@@ -156,6 +156,7 @@ GameObject:
   - component: {fileID: 7251334331203932618}
   - component: {fileID: 5510069468614762418}
   - component: {fileID: -1183369271580569585}
+  - component: {fileID: -8465062506150164723}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -389,6 +390,23 @@ MonoBehaviour:
   syncDirection: 0
   syncMode: 0
   syncInterval: 0
+--- !u!114 &-8465062506150164723
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4563675620622722368}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60a4c9eb02c67c842b3dfff76ed3d1b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMatch
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
+  PlayerHealth: {fileID: 0}
+  match: {fileID: 0}
 --- !u!1001 &7958280086344125249
 PrefabInstance:
   m_ObjectHideFlags: 0

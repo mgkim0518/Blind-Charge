@@ -7,12 +7,14 @@ public class PlayerAttack : NetworkBehaviour
     PlayerInputReader reader;
     PlayerHealth health;
     PlayerVisual visual;
+    PlayerMatch match;
 
     private void Awake()
     {
         reader = GetComponent<PlayerInputReader>();
         health = GetComponent<PlayerHealth>();
         visual = GetComponent<PlayerVisual>();
+        match = GetComponent<PlayerMatch>();
     }
 
     #region Client
@@ -50,7 +52,7 @@ public class PlayerAttack : NetworkBehaviour
     [Server]
     private bool CanAttack()
     {
-        if (health.Health <= 0) return false;
+        if (!match.isCanAct) return false;
 
         if (Time.time - lastAttack >= GameBalance.Instance.atkInterval)
         {
@@ -63,7 +65,7 @@ public class PlayerAttack : NetworkBehaviour
     private IEnumerator AtkAction_co()
     {
         yield return new WaitForSeconds(GameBalance.Instance.hitTime);
-        if (health.Health <= 0) yield break;
+        if (!match.isCanAct) yield break;
 
         PlayerHealth target = FindTarget();
         if (target == null) yield break;

@@ -13,7 +13,7 @@ public class BlindChargeNetworkManager : NetworkManager
             match = FindAnyObjectByType<MatchManager>();
         }
 
-        PlayerHealth player = conn.identity.GetComponent<PlayerHealth>();
+        PlayerMatch player = conn.identity.GetComponent<PlayerMatch>();
 
         match.JoinMatch(player);
     }

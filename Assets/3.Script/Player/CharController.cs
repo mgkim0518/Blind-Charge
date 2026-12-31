@@ -21,11 +21,13 @@ public class CharController : NetworkBehaviour
 {
     CharacterController controller;
     PlayerInputReader reader;
+    PlayerMatch match;
 
     void Awake()
     {
         controller = GetComponent<CharacterController>();
         reader = GetComponent<PlayerInputReader>();
+        match = GetComponent<PlayerMatch>();
     }
     void CalcMove(MoveMsg message)
     {
@@ -139,6 +141,10 @@ public class CharController : NetworkBehaviour
         if (inputMessages.Count > 0)
         {
             MoveMsg msg = inputMessages.Dequeue();
+            if (!match.isCanAct)
+            {
+                msg.moveInput = Vector2.zero;
+            }
             CalcMove(msg);
             lastComputed = msg.msgNum;
             SetToServerPos(lastComputed, transform.position);

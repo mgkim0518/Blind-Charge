@@ -21,19 +21,20 @@ public class MatchManager : NetworkBehaviour
 {
     private const int PlayersPerMatch = 2;
 
-    private List<PlayerHealth> players = new List<PlayerHealth>();
-    [SyncVar]
+    private List<PlayerMatch> players = new List<PlayerMatch>();
+    [SyncVar(hook = nameof(OnMatchStateChanged))]
     private MatchState matchState = MatchState.Waiting;
     private bool isJudging;
     private MatchResult myResult = MatchResult.None;
 
     [Server]
-    public void JoinMatch(PlayerHealth player)
+    public void JoinMatch(PlayerMatch player)
     {
         if (matchState != MatchState.Waiting) return;
 
         players.Add(player);
-        player.OnDeath += HandlePlayerDeath;
+        player.match = this;
+        player.PlayerHealth.OnDeath += HandlePlayerDeath;
 
         if (players.Count.Equals(PlayersPerMatch)) StartMatch(); 
     }
@@ -63,11 +64,11 @@ public class MatchManager : NetworkBehaviour
 
         if (IsOngoing())
         {
-            PlayerHealth winner = null;
+            PlayerMatch winner = null;
 
-            foreach (PlayerHealth player in players)
+            foreach (PlayerMatch player in players)
             {
-                if (player.Health != 0)
+                if (player.PlayerHealth.Health != 0)
                 {
                     winner = player;
                 }
@@ -80,12 +81,12 @@ public class MatchManager : NetworkBehaviour
     }
 
     [Server]
-    private void EndMatch(PlayerHealth winner)
+    private void EndMatch(PlayerMatch winner)
     {
         matchState = MatchState.Ended;
         MatchResult result = MatchResult.None;
 
-        foreach (PlayerHealth player in players)
+        foreach (PlayerMatch player in players)
         {
             if (winner == null)
             {
@@ -108,6 +109,14 @@ public class MatchManager : NetworkBehaviour
     private void ShowResult(NetworkConnectionToClient target, MatchResult result)
     {
         myResult = result;
+    }
+
+    [Client]
+    private void OnMatchStateChanged(MatchState oldstate, MatchState newState)
+    {
+        if (NetworkClient.localPlayer == null) return;
+        PlayerInputReader reader = NetworkClient.localPlayer.GetComponent<PlayerInputReader>();
+        reader.SetBlocked(newState != MatchState.Ongoing);
     }
 
     private void OnGUI() //UI 붙이기 전 임시 코드
